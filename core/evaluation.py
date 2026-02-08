@@ -73,15 +73,30 @@ Guidelines:
         else:
             evaluation = "needs_improvement"
     
-        print("\n--- evaluation NODE ---")
+    print("\n--- evaluation NODE ---")
     print("Response of evaluation NODE:", evaluation)
     print("Feedback of evaluation NODE:", feedback)
 
-    return {
-        "evaluation": evaluation,
-        "feedback": feedback,
-        'feedback_history': [feedback]
-    }
+    log = f"""
+--- evaluation NODE ---
+Response of evaluation NODE: {evaluation}
+Feedback of evaluation NODE:
+{feedback}
+"""
+
+    updates = {
+    "evaluation": evaluation,
+    "feedback": feedback,
+    "feedback_history": [feedback],
+    "logs": [log]
+}
+
+    # 🔑 Only set validated_output when approved
+    if evaluation == "approved":
+        updates["validated_output"] = state["response"]
+
+    return updates
+
 
 
 

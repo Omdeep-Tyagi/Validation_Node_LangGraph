@@ -32,10 +32,15 @@ def build_validation_plugin(llm):
     return graph.compile()
 
 
-def make_validation_node(llm):
-    validation_app = build_validation_plugin(llm) #Creates a LangGraph subgraph #a complete mini-workflow
+# def make_validation_node(llm):
+#     validation_app = build_validation_plugin(llm) #Creates a LangGraph subgraph #a complete mini-workflow
 
-    def validation_node(state):
-        return validation_app.invoke(state)
+#     def validation_node(state):
+#         return validation_app.invoke(state)
 
-    return validation_node
+#     return validation_node
+
+
+# def make_validation_graph(llm):
+#     return build_validation_plugin(llm)
+

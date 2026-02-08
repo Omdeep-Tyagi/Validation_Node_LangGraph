@@ -26,14 +26,14 @@ Original Query:
 Previous Response:
 "{state['response']}"
 
-Rules:
-- Address the feedback directly
-- Correct factual or logical errors
-- Do NOT introduce new assumptions or vague contexts
-- Be clear, concise, and accurate
-- If the original premise is false, correct it explicitly
 
-Rewrite the improved response below:
+Rewrite the response to directly and cleanly answer the original query.
+
+Rules:
+- Do NOT mention previous responses
+- Do NOT mention evaluation, correction, or mistakes
+- Do NOT include meta commentary
+- Return ONLY the final answer
 """
     )
 ]
@@ -42,8 +42,14 @@ Rewrite the improved response below:
     response = llm.invoke(messages).content
     iteration = state['iteration'] + 1
 
+    log = f"""
+--- OPTIMIZE NODE ---
+response of optimize NODE:
+{response}
+"""
+
     print("\n--- OPTIMIZE NODE ---")
     
     print("response of optimize NODE:", response)
 
-    return {'response': response, 'iteration': iteration, 'response_history': [response]}
+    return {'response': response, 'iteration': iteration, 'response_history': [response], "logs": [log]}
